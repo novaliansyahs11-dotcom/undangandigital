@@ -1,0 +1,12 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE pengguna (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), nama text NOT NULL, email text NOT NULL UNIQUE, sandi text NOT NULL, dibuat timestamptz NOT NULL DEFAULT now());
+CREATE TABLE sesi (token_hash text PRIMARY KEY, pengguna_id uuid NOT NULL REFERENCES pengguna(id) ON DELETE CASCADE, kedaluwarsa timestamptz NOT NULL);
+CREATE INDEX sesi_pengguna ON sesi(pengguna_id);
+CREATE TABLE undangan (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), pengguna_id uuid NOT NULL REFERENCES pengguna(id) ON DELETE CASCADE, slug text NOT NULL UNIQUE, tema text NOT NULL DEFAULT 'janur', data jsonb NOT NULL DEFAULT '{}', terbit boolean NOT NULL DEFAULT false, dibuat timestamptz NOT NULL DEFAULT now(), diubah timestamptz NOT NULL DEFAULT now());
+CREATE INDEX undangan_pengguna ON undangan(pengguna_id);
+CREATE TABLE foto (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), undangan_id uuid NOT NULL REFERENCES undangan(id) ON DELETE CASCADE, jenis text NOT NULL, isi bytea NOT NULL, dibuat timestamptz NOT NULL DEFAULT now());
+CREATE INDEX foto_undangan ON foto(undangan_id, dibuat);
+CREATE TABLE rsvp (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), undangan_id uuid NOT NULL REFERENCES undangan(id) ON DELETE CASCADE, nama text NOT NULL, hadir boolean NOT NULL, jumlah int NOT NULL DEFAULT 1, ucapan text NOT NULL DEFAULT '', ip_hash text NOT NULL, dibuat timestamptz NOT NULL DEFAULT now());
+CREATE INDEX rsvp_undangan ON rsvp(undangan_id, dibuat DESC);
+CREATE TABLE percobaan (kunci text NOT NULL, waktu timestamptz NOT NULL DEFAULT now());
+CREATE INDEX percobaan_kunci ON percobaan(kunci, waktu);

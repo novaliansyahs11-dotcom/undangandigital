@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+[data-tema]{--huruf:'Yeseva One',serif;font-family:'Familjen Grotesk',system-ui,sans-serif;color:var(--tinta);background:var(--dasar);line-height:1.55}
+[data-tema=janur]{--dasar:#f3f7ea;--sampul:#134231;--atas-sampul:#f3f7ea;--tinta:#13291f;--aksen:#1c6146;--m1:#dfe26b;--m2:#a9c04b;--m3:#eef0a8}
+[data-tema=renda]{--huruf:'Petit Formal Script',cursive;--dasar:#fdf3f6;--sampul:#8d1746;--atas-sampul:#fff2f6;--tinta:#401022;--aksen:#a81d54;--m1:#fff2f6;--m2:#8d1746;--m3:#d98aa8}
+[data-tema=mendung]{--huruf:'Marcellus',serif;--dasar:#eef4fb;--sampul:#c4281f;--atas-sampul:#fff;--tinta:#0f2347;--aksen:#1b4896}
+[data-tema=pesta]{--huruf:'Chango',sans-serif;--dasar:#eafaf6;--sampul:#ffc62e;--atas-sampul:#2a1a5e;--tinta:#2a1a5e;--aksen:#5a2fc2;--m3:#2a1a5e}
+body[data-tema]{margin:0;overflow-wrap:break-word}
+.motif{display:block;width:100%;height:auto;pointer-events:none}
+.m1{fill:var(--m1)}.m2{fill:var(--m2)}.m3{fill:none;stroke:var(--m3);stroke-width:2}
+.a0{fill:#0f2f66}.a1{fill:#1b4896}.a2{fill:#3c72bd}.a3{fill:#77a4dc}.a4{fill:#b8d3f0}.a5{fill:#fff}
+.b0{fill:#f0456b}.b1{fill:#5a2fc2}.b2{fill:#13a892}.b3{fill:#fff}
+.sampul{position:relative;background:var(--sampul);color:var(--atas-sampul);display:flex;flex-direction:column;overflow:hidden}
+.sampul>.motif{position:absolute;inset:0 0 auto}
+.isi-sampul{position:relative;margin:auto 0;padding:9rem 1.75rem 1.5rem;text-align:center}
+.jenis,.tgl{margin:0;font-size:1.0625rem}
+.sampul h1,.sampul .h1{display:block;font:400 clamp(2.6rem,13vw,4.5rem)/1.12 var(--huruf);margin:.6rem 0 .9rem}
+.dan{display:block;font-size:.55em;line-height:1.3}
+.kaki{position:relative;padding:0 1.5rem 2.25rem;display:grid;gap:1.1rem;justify-items:center}
+.label{background:#fff;color:#1b1b1b;width:min(100%,19rem);padding:.7rem 1rem .85rem;border:1px solid #c9c9c9;text-align:left;font-size:1rem}
+.label span{display:block;font-size:.875rem}.label strong{display:block;font-size:1.1875rem;line-height:1.3;border-bottom:1px dotted #888;padding-bottom:.2rem;overflow-wrap:anywhere}
+body>.sampul{position:fixed;inset:0;z-index:5;transition:transform .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s}
+body.terbuka>.sampul{transform:translateY(-100%);visibility:hidden}
+body[data-tema]:not(.terbuka){height:100vh;overflow:hidden}
+#buka,.rsvp button{font:700 1.0625rem 'Familjen Grotesk',sans-serif;border:0;padding:.85rem 1.6rem;cursor:pointer;border-radius:99px}
+#buka{background:var(--atas-sampul);color:var(--sampul)}
+[data-tema=mendung] #buka{color:#a81f17}
+#isi{max-width:36rem;margin:auto;text-align:center}
+#isi section{padding:3.5rem 1.5rem}
+#isi .pembuka{padding-top:0}
+.pembuka .motif{width:min(100%,24rem);margin:0 auto 1.5rem}
+[data-tema=renda] .pembuka .m1{fill:#8d1746}[data-tema=renda] .pembuka .m2{fill:#fff2f6}
+[data-tema=janur] .pembuka .m1{fill:#1c6146}[data-tema=janur] .pembuka .m2{fill:#8fae35}[data-tema=janur] .pembuka .m3{stroke:#1c6146}
+.salam{font-size:1.125rem;max-width:30rem;margin:0 auto 2.25rem}
+.utama{width:min(100%,24rem);aspect-ratio:4/5;object-fit:cover;display:block;margin:0 auto 2.5rem;border-radius:12rem 12rem 0 0}
+.nama{font:400 clamp(2.2rem,10vw,3.25rem)/1.15 var(--huruf);color:var(--aksen);margin:.4rem 0}
+.ortu{margin:.3rem 0 1rem}.dan-besar{font:400 2rem/1 var(--huruf);margin:1rem 0}
+#isi .acara{background:var(--sampul);color:var(--atas-sampul)}
+[data-tema=pesta] #isi .acara{background:#5a2fc2;color:#fff}
+[data-tema=mendung] #isi .acara{background:#0f2f66}
+.acara article+article{margin-top:3rem}
+.acara h2,.rsvp h2{font:400 2rem/1.2 var(--huruf);margin:0 0 .8rem}.kapan{font-size:1.1875rem;font-weight:500}
+.tautan{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}.tautan a{color:inherit;border:1px solid;padding:.6rem 1.1rem;border-radius:99px;text-decoration:none}
+.hitung{margin:2.75rem 0 0;font-size:1.25rem;font-weight:700}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.galeri img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.galeri img:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:3/2}
+.rsvp form{display:grid;gap:1.1rem;text-align:left}.rsvp label{font-weight:500}
+.rsvp input:not([type=radio]),.rsvp select,.rsvp textarea{display:block;width:100%;margin-top:.35rem;padding:.75rem;font:400 1.0625rem 'Familjen Grotesk',sans-serif;color:inherit;background:#fff;border:1px solid color-mix(in srgb,var(--tinta) 55%,white);border-radius:4px}
+.rsvp fieldset{border:0;padding:0;margin:0;display:flex;gap:1.5rem;flex-wrap:wrap}.rsvp legend{font-weight:500;padding:0;margin-bottom:.4rem}.rsvp input[type=radio]{accent-color:var(--aksen);width:1.15rem;height:1.15rem;vertical-align:-.2em}
+.rsvp button{background:var(--aksen);color:#fff}.rsvp button:disabled{opacity:.6}.pesan{margin:0;min-height:1.5em;font-weight:500}
+.rsvp h3{text-align:left;margin:2.5rem 0 .5rem;font-size:1.1875rem}.ucapan{list-style:none;margin:0;padding:0;text-align:left}.ucapan li{padding:1rem 0;border-top:1px solid color-mix(in srgb,var(--tinta) 20%,transparent)}.ucapan p{margin:.3rem 0 0}.stat{margin-left:.6rem;font-size:.9375rem;opacity:.8}
+#isi footer{padding:2rem 1.5rem 3.5rem}.tutup{font:400 1.9rem/1.2 var(--huruf);color:var(--aksen)}#isi footer a{color:inherit;font-size:.9375rem}
+.draf{background:#fff3b8;color:#3b3200;margin:0;padding:.7rem 1rem}
+:focus-visible{outline:3px solid #2d7dff;outline-offset:2px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){body>.sampul{transition:none}}
