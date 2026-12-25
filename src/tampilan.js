@@ -70,7 +70,7 @@ function kalender(d, a) {
 export const ucapanHtml = (r) => `<li><strong>${esc(r.nama)}</strong><span class="stat">${r.hadir ? 'Hadir' : 'Tidak bisa hadir'}</span>${r.ucapan ? `<p>${baris(r.ucapan)}</p>` : ''}</li>`;
 
 export function halamanUndangan({ u, foto = [], rsvp = [], tamu = '', asal, contoh = false }) {
-  const d = u.data, j = JENIS[d.jenis] || JENIS.syukuran, nama = namaUtama(d), acara = d.acara || [], pertama = acara.find((a) => a.tanggal);
+  const d = u.data, j = JENIS[d.jenis] || JENIS.syukuran, nama = namaUtama(d), acara = (d.acara || []).filter((a) => a.tanggal || a.tempat), pertama = acara.find((a) => a.tanggal);
   const ket = [pertama && tgl(pertama.tanggal), pertama?.tempat].filter(Boolean).join(', ');
   const og = `<meta name="robots" content="noindex"><meta property="og:title" content="${esc(`${j.label} ${nama}`)}"><meta property="og:description" content="${esc(ket || 'Anda diundang.')}">${foto[0] ? `<meta property="og:image" content="${asal}/foto/${foto[0]}">` : ''}`;
   const ortu = (o) => (o ? `<p class="ortu">${baris(o)}</p>` : '');

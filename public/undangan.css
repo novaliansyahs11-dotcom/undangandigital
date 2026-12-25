@@ -52,3 +52,6 @@ body[data-tema]:not(.terbuka){height:100vh;overflow:hidden}
 :focus-visible{outline:3px solid #2d7dff;outline-offset:2px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){body>.sampul{transition:none}}
+body:not(.terbuka)>#isi{visibility:hidden}
+@media(min-width:36rem){body>.sampul{left:50%;right:auto;width:36rem;margin-left:-18rem}body>.sampul h1{font-size:3.75rem}body>.sampul .isi-sampul{padding-top:13rem}}
+#isi .pembuka .motif{width:calc(100% + 3rem);max-width:none;margin:0 -1.5rem 1.5rem}
